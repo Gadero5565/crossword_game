@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crossword_word,crossword.word,model_crossword_word,base.group_user,1,1,1,1
+access_crossword_game,crossword.game,model_crossword_game,base.group_user,1,1,1,1

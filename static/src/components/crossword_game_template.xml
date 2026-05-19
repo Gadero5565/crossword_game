@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="crosswords_game.crosswords_game" owl="1">
+        <div class="crossword-game-container">
+            <!-- Loading State -->
+            <t t-if="state.loading">
+                <div class="loading">Loading Crossword Game...</div>
+            </t>
+
+            <!-- Error State -->
+            <t t-elif="state.error">
+                <div class="error">Error loading game:
+                    <t t-esc="state.error"/>
+                </div>
+            </t>
+
+            <!-- Game Content -->
+            <t t-else="">
+                <div class="game-header">
+                    <h2 t-esc="state.gameData.name"/>
+                    <div class="game-controls">
+                        <button class="btn btn-primary" t-on-click="toggleDirection">
+                            Current Direction:
+                            <t t-esc="state.currentDirection"/>
+                        </button>
+                        <button class="btn btn-secondary" t-on-click="checkSolution">
+                            Check Solution
+                        </button>
+                        <button class="btn btn-warning" t-on-click="resetGame">
+                            Reset Game
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-content">
+                    <!-- Crossword Grid -->
+                    <div class="crossword-grid-section">
+                        <div class="crossword-grid" t-ref="grid">
+                            <t t-foreach="Array.from({length: state.gameData.height})" t-as="row" t-key="row_index">
+                                <div class="grid-row">
+                                    <t t-foreach="Array.from({length: state.gameData.width})" t-as="col"
+                                       t-key="col_index">
+                                        <t t-set="cellValue" t-value="state.userGrid[row_index][col_index]"/>
+                                        <t t-set="isBlack" t-value="!state.gameData.grid[row_index][col_index]"/>
+                                        <t t-set="isSelected"
+                                           t-value="state.selectedCell &amp;&amp; state.selectedCell.row === row_index &amp;&amp; state.selectedCell.col === col_index"/>
+
+                                        <div t-att-class="'grid-cell ' + (isBlack ? 'black' : 'white') + (isSelected ? ' selected' : '')"
+                                             t-att-data-row="row_index"
+                                             t-att-data-col="col_index"
+                                             t-on-click="() => this.onCellClick(row_index, col_index)">
+
+                                            <t t-if="!isBlack">
+                                                <input type="text"
+                                                       maxlength="1"
+                                                       t-att-value="cellValue"
+                                                       t-att-data-row="row_index"
+                                                       t-att-data-col="col_index"
+                                                       t-on-input="ev => this.onCellInput(row_index, col_index, ev)"
+                                                       t-on-keydown="ev => this.onCellKeyDown(row_index, col_index, ev)"
+                                                       class="cell-input"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Clues Section -->
+                    <div class="clues-section">
+                        <div class="clues-column">
+                            <h3>Across</h3>
+                            <div class="clues-list">
+                                <t t-foreach="state.gameData.across_clues" t-as="clue" t-key="clue_index">
+                                    <div class="clue-item">
+                                        <span class="clue-number" t-esc="clue.number"/>.
+                                        <span class="clue-definition" t-esc="clue.definition"/>
+                                        (<span class="clue-length" t-esc="clue.length"/>)
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="clues-column">
+                            <h3>Down</h3>
+                            <div class="clues-list">
+                                <t t-foreach="state.gameData.down_clues" t-as="clue" t-key="clue_index">
+                                    <div class="clue-item">
+                                        <span class="clue-number" t-esc="clue.number"/>.
+                                        <span class="clue-definition" t-esc="clue.definition"/>
+                                        (<span class="clue-length" t-esc="clue.length"/>)
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

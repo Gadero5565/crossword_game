@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Tree View for Crossword Games -->
+        <record id="view_crossword_game_tree" model="ir.ui.view">
+            <field name="name">crossword.game.tree</field>
+            <field name="model">crossword.game</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="width"/>
+                    <field name="height"/>
+                    <field name="across_word_ids" widget="many2many_tags" string="Across Words"/>
+                    <field name="down_word_ids" widget="many2many_tags" string="Down Words"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View for Crossword Games -->
+        <record id="view_crossword_game_form" model="ir.ui.view">
+            <field name="name">crossword.game.form</field>
+            <field name="model">crossword.game</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_play_crossword"
+                                string="Play Game"
+                                type="object"
+                                class="btn-primary"/>
+
+                        <button name="validate_grid_words"
+                                string="Validate Game"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible': [('grid_data', '=', False)]}"/>
+                        <field name="grid_display" widget="text" nolabel="1" readonly="1"
+                               style="font-family: monospace; background-color: #f8f9fa; padding: 5px;"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" placeholder="Enter game name"/>
+                                <field name="width"/>
+                                <field name="height"/>
+                            </group>
+                            <group>
+                                <label for="grid_data" string="Grid Configuration"/>
+                                <field name="grid_data" placeholder='e.g., [[1,1,1,0,1,1],[1,0,1,0,1,0],...]'
+                                       nolabel="1" style="min-height: 80px; font-family: monospace;"/>
+                                <label for="solution_data" string="Solution Data"/>
+                                <field name="solution_data" placeholder='e.g., [["C","A","T","","T","O"],...]'
+                                       nolabel="1" style="min-height: 80px; font-family: monospace;"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Across Words">
+                                <field name="across_word_ids"
+                                       context="{'default_direction': 'across'}"
+                                       domain="[('direction', '=', 'across')]">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="definition"/>
+                                        <field name="length"/>
+                                    </tree>
+                                    <form>
+                                        <field name="name"/>
+                                        <field name="definition"/>
+                                        <field name="length" readonly="1"/>
+                                    </form>
+                                </field>
+                            </page>
+
+                            <page string="Down Words">
+                                <field name="down_word_ids"
+                                       context="{'default_direction': 'down'}"
+                                       domain="[('direction', '=', 'down')]">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="definition"/>
+                                        <field name="length"/>
+                                    </tree>
+                                    <form>
+                                        <field name="name"/>
+                                        <field name="definition"/>
+                                        <field name="length" readonly="1"/>
+                                    </form>
+                                </field>
+                            </page>
+
+                            <page string="Grid Preview" attrs="{'invisible': [('grid_display', '=', '')]}">
+                                <div class="alert alert-info">
+                                    <strong>Grid Preview:</strong>
+                                    <pre>
+                                        <field name="grid_display" nolabel="1"/>
+                                    </pre>
+                                </div>
+                            </page>
+
+                            <page string="Instructions">
+                                <div class="alert alert-warning">
+                                    <h4>How to set up a crossword game:</h4>
+                                    <ol>
+                                        <li>Enter grid data as JSON (1 for white cells, 0 for black cells)</li>
+                                        <li>Enter solution data as JSON with letters in the grid</li>
+                                        <li>Add words to Across Words and Down Words</li>
+                                        <li>Click "Validate Game" to ensure everything matches</li>
+                                        <li>Use the menu item to play the game!</li>
+                                    </ol>
+                                    <p>
+                                        <strong>Example Grid Data:</strong>
+                                        [[1,1,1,0,1,1],[1,0,1,0,1,0],...]
+                                    </p>
+                                    <p>
+                                        <strong>Example Solution Data:</strong>
+                                        [["C","A","T","","T","O"],["A","","R","","I",""],...]
+                                    </p>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View for Crossword Games -->
+        <record id="view_crossword_game_search" model="ir.ui.view">
+            <field name="name">crossword.game.search</field>
+            <field name="model">crossword.game</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="width"/>
+                    <field name="height"/>
+                    <filter string="Small Games (≤5x5)" name="small_games"
+                            domain="[('width','&lt;=',5),('height','&lt;=',5)]"/>
+                    <filter string="Medium Games (6x6 to 10x10)" name="medium_games"
+                            domain="[('width','&gt;=',6),('width','&lt;=',10),('height','&gt;=',6),('height','&lt;=',10)]"/>
+                    <filter string="Large Games (&gt;10x10)" name="large_games"
+                            domain="[('width','&gt;',10),('height','&gt;',10)]"/>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Actions for Crossword Words -->
+        <record id="action_crossword_word" model="ir.actions.act_window">
+            <field name="name">Crossword Words</field>
+            <field name="res_model">crossword.word</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_crossword_word_tree"/>
+            <field name="search_view_id" ref="view_crossword_word_search"/>
+            <field name="context">{'search_default_across_words':1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first crossword word!
+                </p>
+                <p>
+                    Add words and their definitions to build your crossword puzzles.
+                </p>
+            </field>
+        </record>
+
+        <!-- Actions for Crossword Games -->
+        <record id="action_crossword_game" model="ir.actions.act_window">
+            <field name="name">Crossword Games</field>
+            <field name="res_model">crossword.game</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_crossword_game_tree"/>
+            <field name="search_view_id" ref="view_crossword_game_search"/>
+            <field name="context">{'search_default_small_games':1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first crossword game!
+                </p>
+                <p>
+                    Set up grid configurations and assign words to create interactive crossword puzzles.
+                </p>
+            </field>
+        </record>
+
+        <!-- Client Action for Playing Crossword Game -->
+        <record id="action_open_crosswords_game_view" model="ir.actions.client">
+            <field name="name">Play Crossword Game</field>
+            <field name="tag">crosswords_game</field>
+            <field name="params">{}</field>
+        </record>
+
+        <!-- Menu Structure -->
+        <menuitem id="menu_crosswords_main" name="Crosswords" sequence="10"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_crosswords_configuration"
+                  name="Configuration"
+                  parent="menu_crosswords_main"
+                  sequence="10"/>
+
+        <menuitem id="menu_crosswords_words"
+                  name="Words"
+                  parent="menu_crosswords_configuration"
+                  action="action_crossword_word"
+                  sequence="10"/>
+
+        <menuitem id="menu_crosswords_games"
+                  name="Games"
+                  parent="menu_crosswords_configuration"
+                  action="action_crossword_game"
+                  sequence="20"/>
+
+        <!-- Game Menu -->
+        <menuitem id="menu_crosswords_play"
+                  name="Play Crossword"
+                  parent="menu_crosswords_main"
+                  action="action_open_crosswords_game_view"
+                  sequence="20"/>
+    </data>
+</odoo>

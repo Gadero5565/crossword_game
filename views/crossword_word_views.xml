@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Tree View for Crossword Words -->
+        <record id="view_crossword_word_tree" model="ir.ui.view">
+            <field name="name">crossword.word.tree</field>
+            <field name="model">crossword.word</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="direction"/>
+                    <field name="length"/>
+                    <field name="definition"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View for Crossword Words -->
+        <record id="view_crossword_word_form" model="ir.ui.view">
+            <field name="name">crossword.word.form</field>
+            <field name="model">crossword.word</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" placeholder="Enter the word (e.g., CAT)"/>
+                                <field name="direction" widget="radio"/>
+                                <field name="length" readonly="1" help="Automatically computed from the word"/>
+                            </group>
+                            <group>
+                                <field name="definition" placeholder="Enter the definition" nolabel="1"
+                                       class="oe_inline" colspan="4" style="width: 100%;"/>
+                            </group>
+                        </group>
+                        <group>
+                            <label for="definition" string="Definition Details"/>
+                            <field name="definition" nolabel="1" style="min-height: 80px;"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View for Crossword Words -->
+        <record id="view_crossword_word_search" model="ir.ui.view">
+            <field name="name">crossword.word.search</field>
+            <field name="model">crossword.word</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="definition"/>
+                    <filter string="Across Words" name="across_words" domain="[('direction','=','across')]"/>
+                    <filter string="Down Words" name="down_words" domain="[('direction','=','down')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Direction" name="group_by_direction" context="{'group_by': 'direction'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>
